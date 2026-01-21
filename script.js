@@ -1,0 +1,100 @@
+const quizData = [
+    {
+        question: "Which language is used to style web pages?",
+        a: "HTML",
+        b: "CSS",
+        c: "Python",
+        d: "Java",
+        correct: "b"
+    },
+    {
+        question: "Which tag is used for JavaScript?",
+        a: "<js>",
+        b: "<javascript>",
+        c: "<script>",
+        d: "<code>",
+        correct: "c"
+    },
+    {
+        question: "Which symbol is used for comments in JavaScript?",
+        a: "//",
+        b: "##",
+        c: "<!-- -->",
+        d: "**",
+        correct: "a"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answerEls = document.querySelectorAll("input[name='answer']");
+const a_text = document.getElementById("a_text");
+const b_text = document.getElementById("b_text");
+const c_text = document.getElementById("c_text");
+const d_text = document.getElementById("d_text");
+const nextBtn = document.getElementById("nextBtn");
+
+loadQuiz();
+
+function loadQuiz() {
+
+    deselectAnswers();
+
+    const currentQuiz = quizData[currentQuestion];
+
+    questionEl.innerText = currentQuiz.question;
+    a_text.innerText = currentQuiz.a;
+    b_text.innerText = currentQuiz.b;
+    c_text.innerText = currentQuiz.c;
+    d_text.innerText = currentQuiz.d;
+}
+
+function getSelectedAnswer() {
+
+    let answer = null;
+
+    answerEls.forEach((input) => {
+        if (input.checked) {
+            answer = input.id;
+        }
+    });
+
+    return answer;
+}
+
+function deselectAnswers() {
+    answerEls.forEach((input) => {
+        input.checked = false;
+    });
+}
+
+nextBtn.addEventListener("click", () => {
+
+    const selectedAnswer = getSelectedAnswer();
+
+    // Validation
+    if (selectedAnswer === null) {
+        alert("Please select an answer before continuing!");
+        return;
+    }
+
+    if (selectedAnswer === quizData[currentQuestion].correct) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < quizData.length) {
+        loadQuiz();
+    } else {
+
+        document.querySelector(".quiz-container").innerHTML = `
+            <h2>Quiz Completed!</h2>
+            <p>Your Score: ${score} / ${quizData.length}</p>
+            <button onclick="location.reload()">Restart Quiz</button>
+        `;
+    }
+
+});

@@ -6,7 +6,7 @@ const quizData = [
         c: "Python",
         d: "Java",
         correct: "b"
-    },
+    }, 
     {
         question: "Which tag is used for JavaScript?",
         a: "<js>",
@@ -14,7 +14,7 @@ const quizData = [
         c: "<script>",
         d: "<code>",
         correct: "c"
-    },
+    }, 
     {
         question: "Which symbol is used for comments in JavaScript?",
         a: "//",
@@ -22,8 +22,24 @@ const quizData = [
         c: "<!-- -->",
         d: "**",
         correct: "a"
+    },
+    {
+        question: "Which method is used to select an element by ID in JavaScript?",
+        a: "getElementByClass()",
+        b: "querySelectorAll()",
+        c: "getElementById()",
+        d: "getElementsByName()",
+        correct: "c"
+    },
+    {
+        question: "Which keyword is used to declare a variable in JavaScript?",
+        a: "int",
+        b: "var",
+        c: "string",
+        d: "float",
+        correct: "b"
     }
-];
+]
 
 let currentQuestion = 0;
 let score = 0;
@@ -38,8 +54,7 @@ const nextBtn = document.getElementById("nextBtn");
 
 loadQuiz();
 
-function loadQuiz() {
-
+function loadQuiz(){
     deselectAnswers();
 
     const currentQuiz = quizData[currentQuestion];
@@ -52,8 +67,7 @@ function loadQuiz() {
 }
 
 function getSelectedAnswer() {
-
-    let answer = null;
+    let answer  = null;
 
     answerEls.forEach((input) => {
         if (input.checked) {
@@ -71,30 +85,26 @@ function deselectAnswers() {
 }
 
 nextBtn.addEventListener("click", () => {
-
     const selectedAnswer = getSelectedAnswer();
 
-    // Validation
-    if (selectedAnswer === null) {
+    if(selectedAnswer === null) {
         alert("Please select an answer before continuing!");
         return;
     }
 
-    if (selectedAnswer === quizData[currentQuestion].correct) {
-        score++;
+    if(currentQuestion === quizData[currentQuestion].correct){
+        score ++;
     }
 
     currentQuestion++;
 
-    if (currentQuestion < quizData.length) {
+    if(currentQuestion < quizData.length){
         loadQuiz();
     } else {
-
         document.querySelector(".quiz-container").innerHTML = `
             <h2>Quiz Completed!</h2>
             <p>Your Score: ${score} / ${quizData.length}</p>
             <button onclick="location.reload()">Restart Quiz</button>
         `;
     }
-
 });

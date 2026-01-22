@@ -45,7 +45,7 @@ let currentQuestion = 0;
 let score = 0;
 
 const questionEl = document.getElementById("question");
-const answerEls = document.querySelectorAll("input[name='answer']");
+const answerEls = document.querySelectorAll(".answer");
 const a_text = document.getElementById("a_text");
 const b_text = document.getElementById("b_text");
 const c_text = document.getElementById("c_text");
@@ -67,15 +67,16 @@ function loadQuiz(){
 }
 
 function getSelectedAnswer() {
-    let answer  = null;
 
-    answerEls.forEach((input) => {
-        if (input.checked) {
-            answer = input.id;
+    let selectedAnswer;
+
+    answerEls.forEach((answer) => {
+        if (answer.checked) {
+            selectedAnswer = answer.id;
         }
     });
 
-    return answer;
+    return selectedAnswer;
 }
 
 function deselectAnswers() {
@@ -92,7 +93,7 @@ nextBtn.addEventListener("click", () => {
         return;
     }
 
-    if(currentQuestion === quizData[currentQuestion].correct){
+    if(selectedAnswer === quizData[currentQuestion].correct){
         score ++;
     }
 
